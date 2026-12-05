@@ -16,15 +16,47 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PrivateDocs - Privacy-First Document Utilities",
+  title: "PrivateDocs — Privacy-First PDF & Image Suite (18 Tools)",
   description:
-    "Secure, instant, and private PDF Merger, Image Converter (PNG, JPG, WEBP, SVG), and Image Compressor. Zero server-side file uploads.",
+    "Free, open-source, 100% client-side PDF and image suite. Merge, split, compress, organize, rotate, crop, sign, edit, watermark, number, protect, unlock, inspect metadata, convert images/text to PDF, and edit images — all in your browser.",
 };
 
-const navigation = [
-  { href: "/pdf-merger", label: "PDF Merger" },
-  { href: "/image-converter", label: "Image Converter" },
+const organizeConvertTools = [
+  { href: "/pdf-merger", label: "Merge PDF" },
+  { href: "/pdf-splitter", label: "Split PDF" },
+  { href: "/pdf-organizer", label: "Organize & Extract" },
+  { href: "/pdf-compressor", label: "Compress PDF" },
+  { href: "/images-to-pdf", label: "Images to PDF" },
+  { href: "/text-to-pdf", label: "Text / MD to PDF" },
+];
+
+const editSecurityTools = [
+  { href: "/pdf-editor", label: "Edit & Annotate PDF" },
+  { href: "/pdf-sign", label: "Sign PDF" },
+  { href: "/pdf-rotate", label: "Rotate PDF" },
+  { href: "/pdf-crop", label: "Crop PDF" },
+  { href: "/pdf-watermark", label: "Watermark PDF" },
+  { href: "/pdf-page-numbers", label: "Page Numbers" },
+  { href: "/pdf-protect", label: "Protect PDF" },
+  { href: "/pdf-unlock", label: "Unlock PDF" },
+  { href: "/pdf-metadata", label: "PDF Metadata" },
+];
+
+const imageTools = [
+  { href: "/image-editor", label: "Image Editor" },
   { href: "/image-compressor", label: "Image Compressor" },
+  { href: "/image-converter", label: "Image Converter" },
+];
+
+const quickNav = [
+  { href: "/pdf-merger", label: "Merge" },
+  { href: "/pdf-splitter", label: "Split" },
+  { href: "/pdf-compressor", label: "Compress" },
+  { href: "/pdf-sign", label: "Sign" },
+  { href: "/pdf-editor", label: "Edit PDF" },
+  { href: "/images-to-pdf", label: "Img→PDF" },
+  { href: "/image-editor", label: "Img Editor" },
+  { href: "/", label: "All 18 Tools" },
 ];
 
 export default function RootLayout({
@@ -44,7 +76,7 @@ export default function RootLayout({
 
         <header
           role="banner"
-          className="app-header sticky top-0 z-40 w-full border-b border-white/10 bg-zinc-950/95"
+          className="app-header sticky top-0 z-40 w-full border-b border-white/10 bg-zinc-950/95 backdrop-blur-sm"
         >
           <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
             <Link
@@ -61,22 +93,25 @@ export default function RootLayout({
             <nav
               role="navigation"
               aria-label="Main Navigation"
-              className="ml-auto flex min-w-0 items-center gap-1 overflow-x-auto rounded-lg border border-white/10 bg-zinc-900 p-1 text-sm font-medium text-zinc-300 sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0"
+              className="ml-auto flex min-w-0 items-center gap-1 overflow-x-auto text-xs font-medium text-zinc-300"
             >
-              {navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="shrink-0 rounded-md px-3 py-2 transition-colors hover:bg-zinc-900 hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-zinc-900 p-1 md:border-0 md:bg-transparent md:p-0">
+                {quickNav.map((item) => (
+                  <Link
+                    key={item.href + item.label}
+                    href={item.href}
+                    className="shrink-0 rounded-md px-2.5 py-1.5 transition-colors hover:bg-zinc-900 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+
               <a
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden shrink-0 items-center gap-2 rounded-md px-3 py-2 transition-colors hover:bg-zinc-900 hover:text-white md:flex"
+                className="hidden shrink-0 items-center gap-2 rounded-md px-3 py-2 transition-colors hover:bg-zinc-900 hover:text-white lg:flex ml-2"
                 aria-label="GitHub Repository"
               >
                 <Github className="size-4" aria-hidden="true" />
@@ -98,24 +133,23 @@ export default function RootLayout({
           role="contentinfo"
           className="w-full border-t border-white/10 bg-zinc-950 px-4 py-10 text-zinc-400 sm:px-6 lg:px-8"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-5">
-            <div className="space-y-3 md:col-span-2">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-5">
+            <div className="col-span-2 space-y-3 md:col-span-1">
               <div className="flex items-center gap-2 text-lg font-bold text-white">
                 <div className="flex size-8 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-950 text-emerald-300">
                   <Shield className="size-4" aria-hidden="true" />
                 </div>
                 <span>PrivateDocs</span>
               </div>
-              <p className="max-w-sm text-pretty text-sm leading-6">
-                Local document utilities for private PDFs and images. Files stay
-                in browser memory and never need a server upload.
+              <p className="text-pretty text-xs leading-5">
+                Free, open-source PDF and image suite running 100% in your browser. Zero uploads.
               </p>
             </div>
 
             <div className="space-y-3 text-sm">
-              <h4 className="font-semibold text-white">Tools</h4>
-              <ul className="space-y-2">
-                {navigation.map((item) => (
+              <h4 className="font-semibold text-white">Organize & Convert</h4>
+              <ul className="space-y-2 text-xs">
+                {organizeConvertTools.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="transition-colors hover:text-white">
                       {item.label}
@@ -126,34 +160,34 @@ export default function RootLayout({
             </div>
 
             <div className="space-y-3 text-sm">
-              <h4 className="font-semibold text-white">Security</h4>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/" className="transition-colors hover:text-white">
-                    How it works
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/" className="transition-colors hover:text-white">
-                    Zero data policy
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Source code
-                  </a>
-                </li>
+              <h4 className="font-semibold text-white">Edit & Security</h4>
+              <ul className="space-y-2 text-xs">
+                {editSecurityTools.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="transition-colors hover:text-white">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <h4 className="font-semibold text-white">Image Tools</h4>
+              <ul className="space-y-2 text-xs">
+                {imageTools.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="transition-colors hover:text-white">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div className="space-y-3 text-sm">
               <h4 className="font-semibold text-white">Project</h4>
-              <ul className="space-y-2">
+              <ul className="space-y-2 text-xs">
                 <li>
                   <a
                     href="https://github.com"
@@ -166,16 +200,6 @@ export default function RootLayout({
                 </li>
                 <li>
                   <a
-                    href="https://saweria.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Sponsor
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="https://opensource.org/licenses/MIT"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -184,13 +208,23 @@ export default function RootLayout({
                     MIT License
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="https://vercel.com/new"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Deploy to Vercel
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
 
           <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-2 border-t border-white/10 pt-5 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; 2026 PrivateDocs. Free and open source.</p>
-            <p>Built for privacy-first web utilities.</p>
+            <p>&copy; 2026 PrivateDocs. Free and open source under MIT License.</p>
+            <p>18 tools · 100% client-side · Zero uploads</p>
           </div>
         </footer>
       </body>
